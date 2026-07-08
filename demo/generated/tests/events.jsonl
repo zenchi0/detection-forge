@@ -1,0 +1,2 @@
+{"metadata": {"product": "windows", "technique": "T1059"}, "class_name": "Process Activity", "process": {"name": "powershell.exe", "command_line": "powershell -EncodedCommand SQBFAFgA"}, "actor": {"user": {"name": "demo.user"}}, "device": {"hostname": "workstation-7"}}
+{"metadata": {"product": "windows", "technique": "benign"}, "class_name": "Process Activity", "process": {"name": "powershell.exe", "command_line": "Get-Process"}, "actor": {"user": {"name": "admin.user"}}, "device": {"hostname": "admin-box"}}

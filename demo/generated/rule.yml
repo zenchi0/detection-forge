@@ -1,0 +1,24 @@
+title: Suspicious Command and Scripting Interpreter on windows
+id: detection-forge-t1059-windows
+status: experimental
+description: Starter detection for T1059 using OCSF-style Process Activity telemetry.
+logsource:
+  product: windows
+  category: Process Activity
+detection:
+  selection:
+    process.command_line|contains:
+      - powershell
+      - encodedcommand
+      - cmd.exe /c
+      - bash -c
+  condition: selection
+fields:
+  - process.name
+  - process.command_line
+  - actor.user.name
+  - device.hostname
+falsepositives:
+  - Administrative scripts, software deployment, helpdesk troubleshooting.
+tags:
+  - attack.T1059
